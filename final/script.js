@@ -9,13 +9,12 @@ const blocks = field.querySelectorAll(".tnt");
 const submitButton = document.getElementById("submit");
 const deleteButton = document.getElementById("delete");
 
-// the number typed so far, a phone number is 10 digits
+// the number user has typed
 const digits = [];
 const MAX_DIGITS = 10;
 
 
 // adding the digit
-
 function updateDisplay() {
     let next = 0;
     display.value = "(___) ___-____".replace(/_/g, function () {
@@ -58,7 +57,6 @@ function deleteDigit() {
 
 
 // the block falls
-
 function fall(block) {
     // already down there, leave it alone
     if (block.classList.contains("is-fallen")) {
@@ -113,7 +111,6 @@ function fall(block) {
 
 
 // tnt explodes
-
 function explode(block) {
     block.classList.remove("is-lit");
     block.classList.add("is-exploding");
