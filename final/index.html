@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNT Dial: an explosive phone number input</title>
+    <link rel="stylesheet" href="https://use.typekit.net/ovo3cml.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="banner">
+            <h1>TNT Dial</h1>
+        </div>
+        <p class="tagline">Tap a block to dial</p>
+    </header>
+
+    <main>
+        <!-- Number display: filled by the blocks, no typing -->
+        <div class="display">
+            <label for="phone-display">Phone number</label>
+            <input type="tel" id="phone-display" name="phone" class="input" value="(___) ___-____" maxlength="14" readonly="readonly" aria-live="polite">
+            <button type="button" class="button button-delete" id="delete" disabled="disabled" aria-label="Delete last digit">Delete</button>
+        </div>
+
+        <!-- Play area: keypad on top, brick wall along the bottom -->
+        <div class="blast-field" id="blast-field">
+            <div class="keypad">
+                <button type="button" class="tnt" data-digit="1" aria-label="1"><span class="digit">1</span><span class="fuse-timer"></span></button>
+                <button type="button" class="tnt" data-digit="2" aria-label="2"><span class="digit">2</span><span class="fuse-timer"></span></button>
+                <button type="button" class="tnt" data-digit="3" aria-label="3"><span class="digit">3</span><span class="fuse-timer"></span></button>
+                <button type="button" class="tnt" data-digit="4" aria-label="4"><span class="digit">4</span><span class="fuse-timer"></span></button>
+                <button type="button" class="tnt" data-digit="5" aria-label="5"><span class="digit">5</span><span class="fuse-timer"></span></button>
+                <button type="button" class="tnt" data-digit="6" aria-label="6"><span class="digit">6</span><span class="fuse-timer"></span></button>
+                <button type="button" class="tnt" data-digit="7" aria-label="7"><span class="digit">7</span><span class="fuse-timer"></span></button>
+                <button type="button" class="tnt" data-digit="8" aria-label="8"><span class="digit">8</span><span class="fuse-timer"></span></button>
+                <button type="button" class="tnt" data-digit="9" aria-label="9"><span class="digit">9</span><span class="fuse-timer"></span></button>
+                <button type="button" class="tnt tnt-zero" data-digit="0" aria-label="0"><span class="digit">0</span><span class="fuse-timer"></span></button>
+            </div>
+
+            <!-- Brick wall: decorative, 3 rows, middle row offset by half a brick -->
+            <div class="wall" aria-hidden="true">
+                <div class="brick-row">
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                </div>
+                <div class="brick-row">
+                    <span class="brick half"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick half"></span>
+                </div>
+                <div class="brick-row">
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="button" id="submit" disabled="disabled">Submit Number</button>
+
+        <p id="status" aria-live="polite"></p>
+    </main>
+
+    <footer>
+        <p>Nicolas Porto, 2026</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
