@@ -3,7 +3,6 @@
 // grab everything from the page
 const display = document.getElementById("phone-display");
 const field = document.getElementById("blast-field");
-const keypad = field.querySelector(".keypad");
 const wall = field.querySelector(".wall");
 const blocks = field.querySelectorAll(".tnt");
 const bricks = field.querySelectorAll(".brick");
@@ -45,14 +44,9 @@ const calmMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 // adding the digit
 function updateDisplay() {
-    let next = 0;
-    display.value = "(___) ___-____".replace(/_/g, function () {
-        if (next < digits.length) {
-            next += 1;
-            return digits[next - 1];
-        }
-        return "_";
-    });
+    // fill the empty slots with underscores, then add the brackets and dash
+    const padded = digits.join("").padEnd(MAX_DIGITS, "_");
+    display.value = "(" + padded.slice(0, 3) + ") " + padded.slice(3, 6) + "-" + padded.slice(6);
 
     const full = digits.length >= MAX_DIGITS;
 
@@ -63,7 +57,6 @@ function updateDisplay() {
     deleteButton.disabled = digits.length === 0;
 
     // lock the blocks when the number is full, unlock them after a delete
-    keypad.classList.toggle("is-full", full);
     blocks.forEach(function (block) {
         block.disabled = full;
     });
@@ -239,12 +232,8 @@ function explodeAll() {
             block.classList.remove("is-exploding");
         }, 400);
 
-        // the blast hits the bricks right under and around it
+        // the blast breaks the bricks under it and throws nearby blocks
         breakBricks(spot.left, spot.top, size, size * 0.5);
-    });
-
-        // the blast throws nearby resting blocks away from it
-    exploding.forEach(function (block) {
         blastNearby(block, exploding);
     });
 
@@ -376,7 +365,7 @@ function moveStep(dt) {
         const size = mover.block.offsetWidth;
         const maxLeft = field.clientWidth - size;
 
-        // gravity pulls it down, speed moves it
+        // gravity and speed
         mover.vy += GRAVITY * dt;
         mover.x += mover.vx * dt;
         mover.y += mover.vy * dt;
