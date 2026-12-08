@@ -38,7 +38,7 @@
                 <button type="button" class="tnt tnt-zero" data-digit="0" aria-label="0"><span class="digit">0</span><span class="fuse-timer"></span></button>
             </div>
 
-            <!-- Brick wall: decorative, 3 rows, middle row offset by half a brick -->
+            <!-- Brick wall: decorative, 4 rows, rows 2 and 4 offset by half a brick -->
             <div class="wall" aria-hidden="true">
                 <div class="brick-row">
                     <span class="brick"></span>
@@ -95,12 +95,34 @@
                     <span class="brick"></span>
                     <span class="brick"></span>
                 </div>
+                <div class="brick-row">
+                    <span class="brick half"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick"></span>
+                    <span class="brick half"></span>
+                </div>
             </div>
         </div>
 
         <button type="button" class="button" id="submit" disabled="disabled">Submit Number</button>
 
-        <p id="status" aria-live="polite"></p>
+        <div class="result" id="result" role="status" aria-live="polite">
+            <p class="result-text" id="result-text"></p>
+            <button type="button" class="button" id="result-close">Close</button>
+        </div>
     </main>
 
     <footer>
